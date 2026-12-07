@@ -50,11 +50,16 @@ claude plugin marketplace add /path/to/mcstack
 
 ## Updates
 
-The plugin manifests set no `version`, so Claude Code versions each plugin by the commit it was installed from. Every pushed commit is an update. Pull it with:
+McStack declares its version in [`plugins/mcstack/.claude-plugin/plugin.json`](./plugins/mcstack/.claude-plugin/plugin.json). Bump that version when releasing plugin changes so Claude Code can detect the update. Pushing changes with the same version can leave existing installs on the cached copy.
+
+To refresh the marketplace and update an installed copy:
 
 ```bash
 claude plugin marketplace update mcstack
+claude plugin update mcstack@mcstack
 ```
+
+In an open Claude Code session, run `/reload-plugins` to apply the update, or start a new session. See [Claude Code’s plugin update guide](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated).
 
 ## Cloud sessions
 
