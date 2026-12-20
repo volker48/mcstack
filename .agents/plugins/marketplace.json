@@ -1,0 +1,15 @@
+{
+  "name": "mcstack",
+  "interface": {
+    "displayName": "McStack"
+  },
+  "plugins": [
+    {
+      "name": "mcstack",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mcstack"
+      }
+    }
+  ]
+}

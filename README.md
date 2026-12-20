@@ -1,12 +1,14 @@
 # McStack
 
-A Claude Code plugin marketplace.
+A Claude Code and Codex plugin marketplace. Skills can also be installed independently.
 
 | Plugin | What it is |
 |---|---|
 | [`mcstack`](./plugins/mcstack) | Rigorous agent workflows, review panels, and engineering principles, ported from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Cursor. |
 
-## Install
+## Install as a plugin
+
+### Claude Code
 
 The marketplace lives in this repository's `.claude-plugin/marketplace.json`.
 
@@ -48,9 +50,22 @@ Before the repository is pushed, a local checkout works as the marketplace sourc
 claude plugin marketplace add /path/to/mcstack
 ```
 
+### Codex
+
+In the Codex CLI:
+
+```bash
+codex plugin marketplace add volker48/mcstack
+codex plugin add mcstack@mcstack
+```
+
+For a local checkout, give `codex plugin marketplace add` the absolute path to the repository instead. In the desktop Plugins Directory select the McStack marketplace entry, install, and start a new chat. Use the skill picker to select, for example, `build-port-comparator`. See the [Codex plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
+
+The Codex marketplace and the Claude marketplace point at the same `plugins/mcstack/skills/` files. The five Rust migration skills use no host-specific tool or agent. Older McStack workflows that depend on Claude Code tools, settings, or packaged subagents are not interchangeable with Codex; see the [plugin README](./plugins/mcstack/README.md#get-started-in-claude-code) for their existing setup.
+
 ## Updates
 
-McStack declares its version in [`plugins/mcstack/.claude-plugin/plugin.json`](./plugins/mcstack/.claude-plugin/plugin.json). Bump that version when releasing plugin changes so Claude Code can detect the update. Pushing changes with the same version can leave existing installs on the cached copy.
+Keep the [Claude manifest](./plugins/mcstack/.claude-plugin/plugin.json), [portable manifest](./plugins/mcstack/plugin.json), and [Codex compatibility manifest](./plugins/mcstack/.codex-plugin/plugin.json) on the same version. Bump them together for plugin changes so existing installs can detect the update. For Codex, run `codex plugin marketplace upgrade mcstack`, then `codex plugin add mcstack@mcstack` and start a new chat. For a local marketplace, refresh the checkout and restart the desktop app if it still shows the cached copy.
 
 To refresh the marketplace and update an installed copy:
 
@@ -61,15 +76,29 @@ claude plugin update mcstack@mcstack
 
 In an open Claude Code session, run `/reload-plugins` to apply the update, or start a new session. See [Claude Code’s plugin update guide](https://code.claude.com/docs/en/plugins/install#keep-plugins-updated).
 
-## Cloud sessions
+## Standalone skills
 
-Cloud sessions don't install plugins that a repository enables in its `.claude/settings.json`, but a cloud session on a repository does load its `.claude/skills`. Cloud threads in a Claude project load neither. To give cloud sessions, and harnesses other than Claude Code, mcstack, commit a copy to the repository with the [skills CLI](https://github.com/vercel-labs/skills):
+No plugin is required. Copy the whole folder for each desired skill from [`plugins/mcstack/skills/`](./plugins/mcstack/skills) into your target project's `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code). Keep any adjacent `references/` or `scripts/` in the copied folder. Start a new session and choose the installed skill. For example: `$build-port-comparator` in Codex or `/build-port-comparator` in Claude Code.
+
+You can also install from the [skills CLI](https://github.com/vercel-labs/skills), for example:
 
 ```bash
-npx skills add volker48/mcstack
+npx skills add volker48/mcstack --skill build-port-comparator
 ```
 
-It installs each skill once into `.agents/skills/`, which Codex, Pi, and most other harnesses read, and links it into `.claude/skills/` for Claude Code. `skills-lock.json` records the commit it came from, and `npx skills update` moves it forward. The skills brief their subagents from their own prompt files, so a copy needs no agent definitions. In a repository with a copy, turn the plugin off (`"mcstack@mcstack": false` under `enabledPlugins` in `.claude/settings.local.json`), so each skill loads once. Edit skills here, never in the copy.
+Use one installation mode per project to avoid duplicate skills. For Claude Code cloud sessions on a repository that don't load plugins, commit the project's `.claude/skills/` copy. Update installed copies through the installer or replace them from the source; edit the canonical files here.
+
+For a package layout check from a checkout, run `python scripts/check-plugin-packaging.py`.
+
+## Rust migration skills
+
+Run these as separate stages for a correctness-first port, with one shared comparator and slice-specific adapters:
+
+- [`define-port-contract`](./plugins/mcstack/skills/define-port-contract/SKILL.md)
+- [`build-port-comparator`](./plugins/mcstack/skills/build-port-comparator/SKILL.md)
+- [`port-rust-slice`](./plugins/mcstack/skills/port-rust-slice/SKILL.md)
+- [`verify-rust-port`](./plugins/mcstack/skills/verify-rust-port/SKILL.md)
+- [`roll-out-rust-slice`](./plugins/mcstack/skills/roll-out-rust-slice/SKILL.md)
 
 ## Layout
 

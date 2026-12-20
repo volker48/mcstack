@@ -1,7 +1,7 @@
 {
   "name": "mcstack",
   "displayName": "mcstack",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "if you want to go fast, go deep first. Rigorous agent workflows, review panels, and engineering principles, ported to Claude Code from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"
@@ -9,5 +9,12 @@
   "homepage": "https://github.com/volker48/mcstack/tree/main/plugins/mcstack",
   "repository": "https://github.com/volker48/mcstack",
   "license": "MIT",
-  "keywords": ["mcstack", "bde-mode", "workflow", "principles", "subagents", "unslop"]
+  "keywords": [
+    "mcstack",
+    "bde-mode",
+    "workflow",
+    "principles",
+    "subagents",
+    "unslop"
+  ]
 }
