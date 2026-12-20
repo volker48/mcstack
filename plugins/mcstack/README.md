@@ -14,15 +14,19 @@ This copy is meant to diverge. The skills will be reshaped to my own style over 
 
 See the [repository README](../../README.md).
 
-## Get started
+## Get started in Claude Code
 
 1. Run `/setup-mcstack` to choose a model and effort for each role. It writes `~/.claude/mcstack-models.md`. Skipping it is fine, every role has a default.
 2. Start non-trivial work with `/bde-mode <task>`. It matches the task to a playbook, copies the steps into the todo list, and reads the other skills as the steps need them.
 3. Lost? `/bde-help <question>`.
 
-Every skill except `/setup-mcstack` sets `disable-model-invocation: true`, as upstream does. They load only when you type them or when `/bde-mode` reads them by path. Plugin skills are also reachable as `/mcstack:<name>`.
+The original Claude workflows set `disable-model-invocation: true` except for `/setup-mcstack`, as upstream does. Those skills load when you type them or when `/bde-mode` reads them by path. The five new Rust migration skills instead use portable frontmatter and can be discovered in either host. Plugin skills are also reachable as `/mcstack:<name>`.
 
 The [guide](./docs/guide/README.md) walks through a first real task. It was written for Cursor and is only lightly adapted.
+
+## Rust migration skills
+
+The five stages listed in the [repository README](../../README.md#rust-migration-skills) run standalone, in the Claude plugin, or in the Codex plugin. They do not require `/setup-mcstack`, `/bde-mode`, or a host-specific agent. A contract, comparator, implementation, independent verification, and rollout each have a separate handoff.
 
 ## What changed from the Cursor version
 
