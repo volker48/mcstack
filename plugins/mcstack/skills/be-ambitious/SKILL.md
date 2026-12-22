@@ -78,7 +78,7 @@ Then push past the field's habits:
 - **Replace the nouns with verbs** (from Tom Kelley and Jonathan Littman's *The Art of Innovation*). A quarterly review isn't "a deck". It's "getting busy people to believe a story about cause and effect, and to decide under uncertainty, in 30 minutes". The verbs show which fields can help.
 - **Assemble the crew.** For quality: an analyst, a journalist, and an editor. If it is presented: a motion designer. As a red team: a short seller and a forensic accountant.
 - **Borrow their tools, not only their ideas.** A field brings its software: a 3D tool such as Blender can answer a design question that prose can't.
-- **Do, don't play** (rule 2). Don't write like a short seller. Do what a short seller does to research a position. Give each field its own subagent with that field's method and tools: the **swarm** skill for parallel slices, the **arena** skill when several attempts at one brief should be merged.
+- **Do, don't play** (rule 2). Don't write like a short seller. Do what a short seller does to research a position. Give each field its own subagent with that field's method and tools.
 
 ## Write the output
 
@@ -91,12 +91,12 @@ In this order:
 5. **The rewritten prompt** in one fenced block, in the user's voice, about as long as it needs to be. It starts from the raw material, names the methods, and ends with the outside judge and its pass and fail.
 6. **Next.** Pick the highest rung you can finish and check with the access you have now. For a prompt to improve, name that rung, offer in one line to run it, and stop. For a task to do, name it in one line and start, unless rule 6 says to ask. If even the first rung needs access you don't have, ask for it and stop.
 
-When you do the work, verify against the judge before you call it done (the **principle-prove-it-works** skill):
+When you do the work, verify against the judge before you call it done:
 
 - Check each pass/fail clause of the rewritten prompt's judge against what actually ran. Report every clause that did not run as unmet.
 - Before you hand back or open a PR, run an independent review of the diff: the **code-review** skill, plus **security-review** when routes or auth change.
 
-Only the user can start the skills from this plugin that this file names. The Skill tool can't call them, so read each one's SKILL.md and follow it. If the chosen rung spans many phases or runs while the user is away, offer `/figure-it-out <rewritten prompt>` under Next. When you do the work yourself, read show-me-your-work's SKILL.md and keep its decision log in a file, so the lessons survive a context compaction.
+If you do the work yourself and it spans many phases, keep a decision log in a file, so the lessons survive a context compaction.
 
 ## Example
 

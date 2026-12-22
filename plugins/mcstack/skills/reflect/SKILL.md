@@ -32,7 +32,7 @@ It prints one numbered line per text, tool call, and tool result of the `user` a
 
 One message, three `Agent` calls, `subagent_type: "general-purpose"`, each with the `description` `Reflect: <lens> reviewer`, such as `Reflect: judgment reviewer`. The digest script leaves out agents whose description starts with `Reflect`. Reviewers need MCP access to look up the tickets, chat threads, and observability traces the transcript references.
 
-Each reviewer and the synthesizer name a role line in the `~/.claude/mcstack-models.md` config and a default. Set the Agent `model` and `effort` from that line's value, or from the default if the config or the line is missing (see Role values in the **bde-mode** skill). Leave `model` unset when the value is `auto` or `inherit-parent`. If the Agent tool rejects a value, use the default and say so. Pick each subagent's model and effort for the job, per the Subagents section of the **bde-mode** skill.
+Each reviewer and the synthesizer name a role line in the `~/.claude/mcstack-models.md` config and a default. Set the Agent `model` and `effort` from that line's value, or from the default if the config or the line is missing. A value is `<model>-<effort>`, such as `opus-xhigh`: `opus`, `sonnet`, `haiku` or `fable`, then `low`, `medium`, `high`, `xhigh` or `max`. Leave `model` unset when the value is `auto` or `inherit-parent`. If the Agent tool rejects a value, use the default and say so.
 
 | Lens | Role line | Default `model` | Prompt template |
 |---|---|---|---|
@@ -48,7 +48,7 @@ One `Agent` call, `subagent_type: "general-purpose"`, `description` `Reflect: sy
 
 ## 4. Structural enforcement check
 
-Move any Accepted item that a lint rule, script, metadata flag, or runtime check would enforce more reliably to Backlog. See the **encode-lessons-in-structure** principle skill.
+Move any Accepted item that a lint rule, script, metadata flag, or runtime check would enforce more reliably to Backlog.
 
 ## 5. Apply
 
