@@ -1,38 +1,24 @@
 # The mcstack guide
 
-mcstack works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `/bde-mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
+Describe what you want and how you'll know it's done. The skills below help with the parts around that. [Install the plugin](../../../../README.md#install-as-a-plugin), then type the one you need.
 
-Here's what you'll learn:
+## Aim the prompt
 
-1. [Set up mcstack](./01-setup.md). Install the plugin and pick your models.
-2. [Route work through `/bde-mode`](./02-bde-mode.md). Give it a goal and watch it pick a playbook.
-3. [Understand the code](./03-understand.md). A read-only investigation, then `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
-4. [Design the change](./04-design.md). `/architect`, `/arena`, `/swarm`, `/interrogate`, prototypes, and plans before code locks in a shape.
-5. [Build and clean the change](./05-build-and-clean.md). The build playbooks, `/tdd`, `/unslop`, and `/no-comments`.
-6. [Verify and ship](./06-verify-and-ship.md). Prove behavior on the real app, formally verify what tests rarely reach, vet numbers with `/benchmark-checklist`, then open a focused PR and drive it to merged.
-7. [Run work while you sleep](./07-overnight.md). Trust before loops, an overnight contract, a decision log you can audit, and Projects and automations that scale past one agent.
-8. [Steer with principle names](./08-principles.md). The 24 names that redirect an agent mid-task.
-9. [Make it yours](./09-make-it-yours.md). Your own mode, `/correct` for repeated mistakes, and how to test a skill change.
-10. [Recipes and pitfalls](./10-recipes-and-pitfalls.md). Prompts to copy and mistakes to skip.
+- [`/sharpen`](../../skills/sharpen/SKILL.md) rewrites your prompt to ask for what an expert would: deeper, not bigger. It doesn't do the task.
+- [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md) restates your goals and the problem, so a misreading shows up before any code does.
+- [`/expert-prompt`](../../skills/expert-prompt/SKILL.md) replaces your approach with the one the best person in the field would ask for, then does it.
 
-Read the pages in order the first time. After that, each page stands alone.
+## Verify
 
-When you're stuck, or can't tell which skill fits, type [`/bde-help`](../../skills/bde-help/SKILL.md) with your question:
+[Verify the result](./verification.md) covers generating and maintaining verification skills for your app, and formally verifying a property that tests rarely reach.
 
-```text
-/bde-help which skill should i use to review this branch?
-```
+## Read the reply
 
-It answers, hands you a prompt to send, and links the skill or guide page the answer came from. It doesn't start the work, because an mcstack run spends real tokens, so you send the prompt when you're ready. It runs only when you type it.
+- [`/bro`](../../skills/bro/SKILL.md) restates the last message in plain words.
+- [`/show-me`](../../skills/show-me/SKILL.md) explains the current work with a diagram or other visual.
+- [`/ketchup`](../../skills/ketchup/SKILL.md) catches you up on a chat you left running and lists each call waiting on you.
+- [`/ketchup-video`](../../skills/ketchup-video/SKILL.md) does the same with a short subtitled video.
 
-## If you only remember one thing
+## Rethink a design
 
-Give the agent a goal and a way to check it, in your own words:
-
-```text
-/bde-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
-```
-
-You don't need to name a playbook or list skills. "repro first" and a checkable outcome are all the routing signal `/bde-mode` needs. It matches the Bug fix playbook, copies the steps into a todo list, and calls the right skills as each step fires.
-
-Next: [Set up mcstack](./01-setup.md).
+[`/first-principles-challenge`](../../skills/first-principles-challenge/SKILL.md) imagines the codebase never existed, prototypes alternatives, and recommends the highest-leverage change.
