@@ -31,7 +31,6 @@ The five stages listed in the [repository README](../../README.md#rust-migration
 | `Task` tool, `subagent_type: generalPurpose` | `Agent` tool, `subagent_type: "general-purpose"` |
 | `readonly: true` subagents | `Explore` for exploration, otherwise `general-purpose` told not to edit |
 | `pstack` plugin | `mcstack` plugin |
-| `~/.cursor/rules/pstack-models.mdc` (always-applied rule) | `~/.claude/mcstack-models.md`, read by `/reflect` before spawning |
 | Cloud subagents (`environment: "cloud"`) | Background agents with `isolation: "worktree"`, or `"remote"` where available |
 | Nested subagent spawns | The coordinator spawns everything, since Claude Code subagents cannot spawn subagents |
 | `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/` |

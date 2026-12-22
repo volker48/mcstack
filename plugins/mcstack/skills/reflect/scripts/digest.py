@@ -10,8 +10,7 @@ The digest keeps only ``user`` and ``assistant`` lines, and within them the
 text, ``tool_use`` and ``tool_result`` blocks, one entry per output line.
 Thinking blocks, attachments, and every other line type are left out, and
 lines that are not JSON are skipped. For a session transcript it then lists
-the session's subagent transcripts with their descriptions, leaving out the
-reflect skill's own agents, so reviewers do not read each other. Digest one
+the session's subagent transcripts with their descriptions. Digest one
 subagent by passing its path.
 
 Usage:
@@ -24,18 +23,12 @@ import argparse
 import io
 import json
 import os
-import re
 import sys
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 DEFAULT_MAX_CHARS = 500
-
-# Reflect names its reviewers and synthesizer "Reflect: <role>". Earlier runs
-# used "Reflect <role>" with no colon, so either form marks a reflect agent.
-REFLECT_AGENT = re.compile(r"^Reflect[:\s]")
-
 
 def one_line(text: str) -> str:
     """Escape line breaks so an entry stays on one output line."""
@@ -159,21 +152,19 @@ def digest(path: Path, max_chars: int) -> Iterator[str]:
                 yield f"[{n}] {entry}"
 
 
-def subagents(path: Path) -> tuple[list[tuple[Path, str]], int]:
-    """List a session's subagent transcripts, leaving out reflect's own.
+def subagents(path: Path) -> list[tuple[Path, str]]:
+    """List a session's subagent transcripts.
 
     Args:
         path: The session transcript, ``<session-id>.jsonl``.
 
     Returns:
-        Each kept transcript with its description, oldest first, and the
-        number of reflect agents left out.
+        Each transcript with its description, oldest first.
     """
     folder = path.with_suffix("") / "subagents"
     if not folder.is_dir():
-        return [], 0
-    kept = []
-    skipped = 0
+        return []
+    found = []
     for transcript in sorted(
         folder.glob("agent-*.jsonl"), key=lambda p: p.stat().st_mtime
     ):
@@ -186,14 +177,11 @@ def subagents(path: Path) -> tuple[list[tuple[Path, str]], int]:
         if not isinstance(meta, dict):
             meta = {}
         description = str(meta.get("description") or "(no description)")
-        if REFLECT_AGENT.match(description):
-            skipped += 1
-            continue
         agent_type = meta.get("agentType")
-        kept.append(
+        found.append(
             (transcript, f"{description} [{agent_type}]" if agent_type else description)
         )
-    return kept, skipped
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -231,13 +219,11 @@ def main(argv: list[str] | None = None) -> int:
     for line in digest(path, args.max_chars):
         print(line)
 
-    kept, skipped = subagents(path)
-    if kept or skipped:
+    found = subagents(path)
+    if found:
         print()
-        print(
-            f"# Subagent transcripts ({len(kept)}, {skipped} reflect agents left out)"
-        )
-        for transcript, description in kept:
+        print(f"# Subagent transcripts ({len(found)})")
+        for transcript, description in found:
             print(f"{transcript}  {description}")
     return 0
 
