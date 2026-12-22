@@ -59,9 +59,9 @@ codex plugin marketplace add volker48/mcstack
 codex plugin add mcstack@mcstack
 ```
 
-For a local checkout, give `codex plugin marketplace add` the absolute path to the repository instead. In the desktop Plugins Directory select the McStack marketplace entry, install, and start a new chat. Use the skill picker to select, for example, `port-rust-slice`. See the [Codex plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
+For a local checkout, give `codex plugin marketplace add` the absolute path to the repository instead. In the desktop Plugins Directory select the McStack marketplace entry, install, and start a new chat. Use the skill picker to select, for example, `build-port-comparator`. See the [Codex plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
 
-The Codex marketplace and the Claude marketplace point at the same `plugins/mcstack/skills/` files. The three Rust migration skills use no host-specific tool or agent. Older McStack workflows that depend on Claude Code tools, settings, or packaged subagents are not interchangeable with Codex; see the [plugin README](./plugins/mcstack/README.md#get-started) for their existing setup.
+The Codex marketplace and the Claude marketplace point at the same `plugins/mcstack/skills/` files. The five Rust migration skills use no host-specific tool or agent. Older McStack workflows that depend on Claude Code tools or settings are not interchangeable with Codex; see the [plugin README](./plugins/mcstack/README.md#get-started) for their existing setup.
 
 ## Updates
 
@@ -78,12 +78,12 @@ In an open Claude Code session, run `/reload-plugins` to apply the update, or st
 
 ## Standalone skills
 
-No plugin is required. Copy the whole folder for each desired skill from [`plugins/mcstack/skills/`](./plugins/mcstack/skills) into your target project's `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code). Keep any adjacent `references/` or `scripts/` in the copied folder. Start a new session and choose the installed skill. For example: `$port-rust-slice` in Codex or `/port-rust-slice` in Claude Code.
+No plugin is required. Copy the whole folder for each desired skill from [`plugins/mcstack/skills/`](./plugins/mcstack/skills) into your target project's `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code). Keep any adjacent `references/` or `scripts/` in the copied folder. Start a new session and choose the installed skill. For example: `$build-port-comparator` in Codex or `/build-port-comparator` in Claude Code.
 
 You can also install from the [skills CLI](https://github.com/vercel-labs/skills), for example:
 
 ```bash
-npx skills add volker48/mcstack --skill port-rust-slice
+npx skills add volker48/mcstack --skill build-port-comparator
 ```
 
 Use one installation mode per project to avoid duplicate skills. For Claude Code cloud sessions on a repository that don't load plugins, commit the project's `.claude/skills/` copy. Update installed copies through the installer or replace them from the source; edit the canonical files here.
@@ -92,8 +92,10 @@ For a package layout check from a checkout, run `python scripts/check-plugin-pac
 
 ## Rust migration skills
 
-Run these as separate stages for a correctness-first port. They start from a reviewed behavior contract and a comparator that you supply:
+Run these as separate stages for a correctness-first port. Use one shared comparator and slice-specific adapters:
 
+- [`define-port-contract`](./plugins/mcstack/skills/define-port-contract/SKILL.md)
+- [`build-port-comparator`](./plugins/mcstack/skills/build-port-comparator/SKILL.md)
 - [`port-rust-slice`](./plugins/mcstack/skills/port-rust-slice/SKILL.md)
 - [`verify-rust-port`](./plugins/mcstack/skills/verify-rust-port/SKILL.md)
 - [`roll-out-rust-slice`](./plugins/mcstack/skills/roll-out-rust-slice/SKILL.md)

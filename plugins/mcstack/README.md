@@ -1,6 +1,6 @@
 # mcstack
 
-A Claude Code port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), the Cursor plugin by [Lauren Tan (poteto)](https://x.com/poteto). The plugin is named `mcstack` and it is a set of skills and subagents for rigorous agent work: understand before building, verify against the real artifact, and keep prose and code small.
+A Claude Code port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), the Cursor plugin by [Lauren Tan (poteto)](https://x.com/poteto). The plugin is named `mcstack` and it is a set of skills for rigorous agent work: understand before building, verify against the real artifact, and keep prose and code small.
 
 ## Source and license
 
@@ -22,7 +22,7 @@ The Claude workflows set `disable-model-invocation: true`, as upstream does, so 
 
 ## Rust migration skills
 
-The three stages listed in the [repository README](../../README.md#rust-migration-skills) run standalone, in the Claude plugin, or in the Codex plugin. They do not require a host-specific agent. Implementation, independent verification, and rollout each have a separate handoff.
+The five stages listed in the [repository README](../../README.md#rust-migration-skills) run standalone, in the Claude plugin, or in the Codex plugin. They do not require a host-specific agent. A contract, comparator, implementation, independent verification, and rollout each have a separate handoff.
 
 ## What changed from the Cursor version
 
@@ -43,9 +43,9 @@ The three stages listed in the [repository README](../../README.md#rust-migratio
 
 Added from other sources (MIT, notices in [THIRD_PARTY_NOTICES](./THIRD_PARTY_NOTICES)):
 
-- `/retro` from [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) (commit `49dd158`). It points at `reflect`, `interrogate`, and `skill-creator` in place of upstream's `writing-for-agents` skill and generic reviewer.
+- `/retro` from [`mattpocock/skills`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) (commit `49dd158`). It points at `reflect` and `skill-creator` in place of upstream's `writing-for-agents` skill and generic reviewer.
 - `/show-me` from [`humanlayer/skills`](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me) (commit `653b641`).
-- `/be-ambitious`, merged from [`robonuggets/be-ambitious`](https://github.com/robonuggets/be-ambitious) (commit `dc116a3`) and [`DannyMac180/skills`](https://github.com/DannyMac180/skills/tree/main/be-ambitious) (commit `7dc63b7`), both built on Felix Rieseberg's [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/). It keeps RoboNuggets' Altitude, Depth, and Range structure, takes DannyMac180's concrete Depth answers and pass-and-fail judge, drops the motivational narrative, and points at `sharpen` and `figure-it-out`.
+- `/be-ambitious`, merged from [`robonuggets/be-ambitious`](https://github.com/robonuggets/be-ambitious) (commit `dc116a3`) and [`DannyMac180/skills`](https://github.com/DannyMac180/skills/tree/main/be-ambitious) (commit `7dc63b7`), both built on Felix Rieseberg's [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/). It keeps RoboNuggets' Altitude, Depth, and Range structure, takes DannyMac180's concrete Depth answers and pass-and-fail judge, drops the motivational narrative, and points at `sharpen`.
 
 Not ported:
 
