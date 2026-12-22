@@ -1,6 +1,6 @@
 {
   "name": "mcstack",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "Rigorous agent workflows and portable engineering skills, including correctness-first Rust migrations. Originally ported from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"
@@ -10,11 +10,8 @@
   "license": "MIT",
   "keywords": [
     "mcstack",
-    "bde-mode",
     "workflow",
-    "principles",
-    "subagents",
-    "unslop"
+    "subagents"
   ],
   "skills": "./skills/"
 }

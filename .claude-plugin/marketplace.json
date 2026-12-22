@@ -9,7 +9,7 @@
       "name": "mcstack",
       "displayName": "mcstack",
       "source": "./plugins/mcstack",
-      "description": "Rigorous agent workflows, review panels, and engineering principles. Ported to Claude Code from Lauren Tan's pstack for Cursor.",
+      "description": "Rigorous agent workflows and engineering skills. Ported to Claude Code from Lauren Tan's pstack for Cursor.",
       "category": "development"
     }
   ]

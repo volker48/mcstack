@@ -1,8 +1,8 @@
 {
   "name": "mcstack",
   "displayName": "mcstack",
-  "version": "0.0.10",
-  "description": "if you want to go fast, go deep first. Rigorous agent workflows, review panels, and engineering principles, ported to Claude Code from Lauren Tan's pstack for Cursor.",
+  "version": "0.0.11",
+  "description": "if you want to go fast, go deep first. Rigorous agent workflows and engineering skills, ported to Claude Code from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"
   },
@@ -11,10 +11,7 @@
   "license": "MIT",
   "keywords": [
     "mcstack",
-    "bde-mode",
     "workflow",
-    "principles",
-    "subagents",
-    "unslop"
+    "subagents"
   ]
 }

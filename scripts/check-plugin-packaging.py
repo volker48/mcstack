@@ -9,8 +9,6 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "mcstack"
 EXPECTED = {
-    "build-port-comparator",
-    "define-port-contract",
     "port-rust-slice",
     "roll-out-rust-slice",
     "verify-rust-port",
@@ -87,7 +85,7 @@ def main():
             for name in sorted(EXPECTED):
                 shutil.copytree(skills / name, destination / name)
                 check_skill(destination, name)
-    print("Claude and Codex package paths and all five standalone skill folders passed.")
+    print("Claude and Codex package paths and all standalone skill folders passed.")
 
 
 if __name__ == "__main__":
