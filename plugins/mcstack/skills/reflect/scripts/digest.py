@@ -30,6 +30,7 @@ from typing import Any
 
 DEFAULT_MAX_CHARS = 500
 
+
 def one_line(text: str) -> str:
     """Escape line breaks so an entry stays on one output line."""
     return text.replace("\r\n", "\n").replace("\n", "\\n").replace("\r", "\\r")
