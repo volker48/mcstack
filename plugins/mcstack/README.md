@@ -18,11 +18,15 @@ See the [repository README](../../README.md).
 
 Type the skill you need. The [guide](./docs/guide/README.md) covers several of them.
 
-The Claude workflows set `disable-model-invocation: true`, as upstream does, so they load when you type them. The Rust migration skills instead use portable frontmatter and can be discovered in either host. Plugin skills are also reachable as `/mcstack:<name>`.
+The Claude workflows set `disable-model-invocation: true`, as upstream does, so they load when you type them. The Rust migration and game visual refinement skills instead use portable frontmatter and can be discovered in either host. Plugin skills are also reachable as `/mcstack:<name>`.
 
 ## Rust migration skills
 
 The five stages listed in the [repository README](../../README.md#rust-migration-skills) run standalone, in the Claude plugin, or in the Codex plugin. They do not require a host-specific agent. A contract, comparator, implementation, independent verification, and rollout each have a separate handoff.
+
+## Game visual refinement
+
+[`polish-game-visuals`](./skills/polish-game-visuals/SKILL.md) applies reference-driven iteration, rendered-frame critique, playtesting, and a final evidence pass to games and interactive visuals. Inspired by [Vox's game-quality workflow](https://x.com/voxyz_ai/status/2136507271966564771), with an explicit fallback when independent review or visual tooling is unavailable. It works in either plugin or as a standalone skill.
 
 ## What changed from the Cursor version
 

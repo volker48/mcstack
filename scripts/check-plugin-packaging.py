@@ -1,4 +1,4 @@
-"""Check both plugin catalogs use the same portable Rust migration skills."""
+"""Check both plugin catalogs use the same portable skills."""
 
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ PLUGIN = ROOT / "plugins" / "mcstack"
 EXPECTED = {
     "build-port-comparator",
     "define-port-contract",
+    "polish-game-visuals",
     "port-rust-slice",
     "roll-out-rust-slice",
     "verify-rust-port",
@@ -87,7 +88,7 @@ def main():
             for name in sorted(EXPECTED):
                 shutil.copytree(skills / name, destination / name)
                 check_skill(destination, name)
-    print("Claude and Codex package paths and all five standalone skill folders passed.")
+    print(f"Claude and Codex package paths and all {len(EXPECTED)} standalone skill folders passed.")
 
 
 if __name__ == "__main__":
