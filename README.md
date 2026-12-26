@@ -61,7 +61,7 @@ codex plugin add mcstack@mcstack
 
 For a local checkout, give `codex plugin marketplace add` the absolute path to the repository instead. In the desktop Plugins Directory select the McStack marketplace entry, install, and start a new chat. Use the skill picker to select, for example, `build-port-comparator`. See the [Codex plugin packaging guide](https://developers.openai.com/plugins/build/plugins).
 
-The Codex marketplace and the Claude marketplace point at the same `plugins/mcstack/skills/` files. The five Rust migration skills use no host-specific tool or agent. Older McStack workflows that depend on Claude Code tools or settings are not interchangeable with Codex; see the [plugin README](./plugins/mcstack/README.md#get-started) for their existing setup.
+The Codex marketplace and the Claude marketplace point at the same `plugins/mcstack/skills/` files. The Rust migration and game visual refinement skills use no host-specific tool or agent. Older McStack workflows that depend on Claude Code tools or settings are not interchangeable with Codex; see the [plugin README](./plugins/mcstack/README.md#get-started) for their existing setup.
 
 ## Updates
 
@@ -99,6 +99,10 @@ Run these as separate stages for a correctness-first port. Use one shared compar
 - [`port-rust-slice`](./plugins/mcstack/skills/port-rust-slice/SKILL.md)
 - [`verify-rust-port`](./plugins/mcstack/skills/verify-rust-port/SKILL.md)
 - [`roll-out-rust-slice`](./plugins/mcstack/skills/roll-out-rust-slice/SKILL.md)
+
+## Game visual refinement
+
+- [`polish-game-visuals`](./plugins/mcstack/skills/polish-game-visuals/SKILL.md) — study references, get a real playable/renderable baseline, iterate on observed defects, independently critique when possible, and inspect the final result. Invoke with `$polish-game-visuals` in Codex or `/polish-game-visuals` in Claude Code.
 
 ## Layout
 

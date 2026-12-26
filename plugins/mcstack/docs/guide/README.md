@@ -12,6 +12,10 @@ Describe what you want and how you'll know it's done. The skills below help with
 
 [Verify the result](./verification.md) covers generating and maintaining verification skills for your app, and formally verifying a property that tests rarely reach.
 
+## Build and refine visuals
+
+- [`polish-game-visuals`](../../skills/polish-game-visuals/SKILL.md) gets a baseline running, compares real renders and gameplay to references, and iterates on defects until the final artifact has been inspected.
+
 ## Read the reply
 
 - [`/bro`](../../skills/bro/SKILL.md) restates the last message in plain words.
