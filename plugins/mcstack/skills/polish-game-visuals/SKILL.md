@@ -39,5 +39,3 @@ When delegation is unavailable, perform a separate evidence-based critique of he
 Render at the intended delivery settings and inspect the final artifacts, including representative motion and gameplay. Compare them to the earlier captures; check that gameplay and performance requirements are preserved. A good preview is not proof of the final render.
 
 Return the artifact or build, representative before/after captures, the commands or replay used, measured checks where applicable, and a concise list of remaining weaknesses and unverified conditions. If visual inspection, interaction, or independent review could not run, be explicit about the missing evidence rather than declaring it passed.
-
-Inspired by [Vox's December 25, 2026 game-quality workflow](https://x.com/voxyz_ai/status/2136507271966564771); adapted for portable, evidence-driven execution.
