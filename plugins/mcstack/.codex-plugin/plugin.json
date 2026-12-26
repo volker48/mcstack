@@ -1,6 +1,6 @@
 {
   "name": "mcstack",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Rigorous agent workflows and portable engineering skills, including correctness-first Rust migrations. Originally ported from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"

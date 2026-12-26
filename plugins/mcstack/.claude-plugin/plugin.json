@@ -1,7 +1,7 @@
 {
   "name": "mcstack",
   "displayName": "mcstack",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "if you want to go fast, go deep first. Rigorous agent workflows and engineering skills, ported to Claude Code from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"
