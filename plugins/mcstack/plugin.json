@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mcstack",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "description": "Rigorous agent workflows and portable engineering skills, including correctness-first Rust migrations. Originally ported from Lauren Tan's pstack for Cursor.",
   "author": {
     "name": "Marcus McCurdy"
